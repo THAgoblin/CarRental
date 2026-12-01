@@ -1,64 +1,53 @@
 # Car Rental Management System
 
-## About the Project
+A full-stack car rental management application built with Java, Spring Boot, MySQL, and JavaScript.
 
-I started this project because I wanted to challenge myself and take what I had learned in Java beyond tutorials and small exercises.
+## About
 
-I wanted to build something real, make my own decisions, solve problems, and understand how everything fits together behind the scenes.
+This project was built to put my Java knowledge into practice and explore how a real-world backend application is designed and developed.
 
-What started as a vehicle rental system became an opportunity to explore backend development, from building REST APIs and working with databases to handling business logic and connecting everything to a frontend.
+It started as a way to move beyond tutorials and small exercises. Throughout the development process, I worked on designing the backend architecture, building REST APIs, managing database relationships, implementing business logic, and connecting the backend to a frontend.
 
 ## Features
 
-- **Vehicle Management:** Add, update, view, and delete cars and motorcycles.
+- **Vehicle Management:** Create, update, view, and delete cars and motorcycles.
 - **Customer Management:** Manage customer information.
 - **Rental Management:** Create rentals, track rental periods, and process vehicle returns.
-- **Payment Management:** Record payments and track payment statuses.
+- **Payment Management:** Record payments and manage payment statuses.
 - **Image Uploads:** Upload and store vehicle images.
-- **Dashboard:** View rental statistics and revenue.
-- **Search and Filtering:** Find vehicles and filter available options.
+- **Dashboard:** Display rental statistics and revenue.
+- **Search and Filtering:** Search vehicles and filter available options.
 
-## Technologies Used
+## Technologies
 
-**Backend**
-- Java
-- Spring Boot
-- Spring Data JPA
-- Hibernate
-- REST API
-- Maven
-- Lombok
-
-**Database**
-- MySQL
-
-**Frontend**
-- HTML
-- CSS
-- JavaScript
-
-**Tools**
-- IntelliJ IDEA
-- Git & GitHub
-- Postman
+| Area | Technologies |
+|---|---|
+| Backend | Java, Spring Boot |
+| Persistence | Spring Data JPA, Hibernate |
+| Database | MySQL |
+| Frontend | HTML, CSS, JavaScript |
+| Build Tool | Maven |
+| Libraries | Lombok |
+| Development Tools | IntelliJ IDEA, MySQL Workbench, Postman |
+| Version Control | Git, GitHub |
 
 ## Backend Architecture
 
 The backend follows a layered architecture:
 
-- **Controller:** Handles HTTP requests and responses.
-- **Service:** Contains the application's business logic.
-- **Repository:** Handles database operations using Spring Data JPA.
+- **Controller:** Handles incoming HTTP requests and returns responses.
+- **Service:** Contains business logic and application operations.
+- **Repository:** Handles database access through Spring Data JPA.
 - **Model:** Represents the application's entities and database structure.
-- **DTO:** Controls the data received from and sent to the frontend.
+- **DTO:** Defines the data exchanged between the backend and frontend.
 
-The application uses dependency injection to connect these layers.
+Dependency injection is used to connect the different layers.
 
 ## Database
 
-The project uses MySQL to store application data.
+MySQL is used to store application data.
 
-The main entities include:
+The main entities are:
 
 - Vehicle
 - Car
@@ -67,39 +56,63 @@ The main entities include:
 - Rental
 - PaymentRecord
 
-I also worked with entity relationships, inheritance, and Hibernate to manage how the application interacts with the database.
+The project uses JPA entity relationships and inheritance to represent the application's data model.
+
+A database export containing the schema and sample data is included in:
+
+`database/carrental.sql`
 
 ## API Endpoints
 
-| Endpoint                | Description          |
-|-------------------------|----------------------|
-| `/vehicles`             | Manage vehicles      |
-| `/vehicles/cars`        | Retrieve cars        |
+| Endpoint | Description |
+|---|---|
+| `/vehicles` | Vehicle management |
+| `/vehicles/cars` | Retrieve cars |
 | `/vehicles/motorcycles` | Retrieve motorcycles |
-| `/customers`            | Manage customers     |
-| `/rentals`              | Manage rentals       |
-| `/payments`             | Manage payments      |
+| `/customers` | Customer management |
+| `/rentals` | Rental management |
+| `/payments` | Payment management |
 
-## Technical Challenges & Solutions
+## Technical Challenges
 
-While building this project, I encountered several challenges that helped me understand backend development better.
+Some of the main challenges I worked on during development included:
 
-- **Entity Relationships:** Working with relationships between customers, vehicles, rentals, and payments.
-- **Inheritance:** Using JPA inheritance to represent cars and motorcycles as different types of vehicles.
+- **Entity Relationships:** Managing relationships between customers, vehicles, rentals, and payments.
+- **JPA Inheritance:** Representing cars and motorcycles as specialized vehicle entities.
 - **Image Uploads:** Handling multipart requests and storing uploaded images.
 - **Business Logic:** Preventing customers with existing rentals from being deleted.
-- **Payment Validation:** Preventing duplicate payments and checking payment status before allowing vehicle returns.
+- **Payment Validation:** Preventing duplicate payments and checking payment status before processing vehicle returns.
 - **DTOs:** Separating database entities from the data exchanged with the frontend.
+
+## Screenshots
+
+### Dashboard
+
+![Dashboard](screenshots/Dashboard.jpeg)
+
+### Vehicles
+
+![Vehicles](screenshots/Vehicles.jpeg)
+
+### Customers
+
+![Customers](screenshots/Customers.jpeg)
+
+### Rentals
+
+![Rentals](screenshots/Rentals.jpeg)
+
+### Payments
+
+![Payments](screenshots/Payments.jpeg)
 
 ## What I Learned
 
-This project helped me move from understanding individual Java concepts to using them together in a complete application.
+Through this project, I gained practical experience with:
 
-I gained practical experience with:
-
-- Building REST APIs with Spring Boot.
+- Building REST APIs using Spring Boot.
 - Connecting Java applications to MySQL.
-- Using Spring Data JPA and Hibernate.
+- Working with Spring Data JPA and Hibernate.
 - Implementing CRUD operations.
 - Understanding dependency injection and layered architecture.
 - Working with DTOs and JSON.
@@ -107,32 +120,21 @@ I gained practical experience with:
 - Implementing business rules and validation.
 - Connecting a Java backend to a JavaScript frontend.
 - Testing API endpoints using Postman.
+- Managing source code with Git and GitHub.
 
-## Screenshots
-  
-![Dashboard](screenshots/Dashboard.jpeg)
- 
-![Vehicles](screenshots/Vehicles.jpeg)
- 
-![Customers](screenshots/Customers.jpeg)
- 
-![Rentals](screenshots/Rentals.jpeg)
- 
-![Payments](screenshots/Payments.jpeg)
- 
-## What's Next?
+## Future Improvements
 
-There are still things I'd like to improve and add as I continue learning:
+Possible improvements and additional features include:
 
-- **User Authentication:** Registration, login, and role-based access.
-- **Online Payments:** Integrating a payment provider.
-- **Advanced Search:** More flexible vehicle filtering.
-- **Email Notifications:** Sending rental confirmations and reminders.
-- **Cloud Storage:** Moving uploaded images to cloud storage.
-- **Testing:** Adding unit and integration tests.
-- **Deployment:** Making the application accessible online.
+- User authentication and role-based authorization.
+- Online payment integration.
+- Advanced vehicle filtering.
+- Email notifications.
+- Cloud-based image storage.
+- Unit and integration testing.
+- Application deployment.
 
-## Running the Project
+## Getting Started
 
 ### Prerequisites
 
@@ -147,17 +149,15 @@ There are still things I'd like to improve and add as I continue learning:
 git clone https://github.com/THAgoblin/CarRental.git
 ```
 
-### 2. Create the database
+### 2. Import the database
 
-Open MySQL and execute:
+Import `database/carrental.sql` into MySQL Workbench.
 
-```sql
-CREATE DATABASE carrental;
-```
+The SQL file contains the database structure and sample data.
 
 ### 3. Configure the database
 
-In `src/main/resources/application.properties`, configure:
+Update `src/main/resources/application.properties`:
 
 ```properties
 spring.datasource.url=jdbc:mysql://localhost:3306/carrental
@@ -165,24 +165,20 @@ spring.datasource.username=root
 spring.datasource.password=${DB_PASSWORD}
 ```
 
-Set the `DB_PASSWORD` environment variable to your MySQL password in your IntelliJ Run Configuration.
+Set the `DB_PASSWORD` environment variable to your local MySQL password.
 
-### 4. Start the backend
+### 4. Run the backend
 
 Open the project in IntelliJ IDEA and run:
 
-```text
-CarRentalApplication.java
-```
+`CarRentalApplication.java`
 
-The Spring Boot application will start on:
+The backend starts at:
 
-```text
-http://localhost:8080
-```
+`http://localhost:8080`
 
 ### 5. Open the frontend
 
 Open `frontend/index.html` in your browser.
 
-The frontend will communicate with the backend running on localhost.
+The frontend communicates with the Spring Boot backend running locally.
