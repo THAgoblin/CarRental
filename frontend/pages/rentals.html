@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rentals | CarRental</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/rentals.css">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="logo">
+        <span>CR</span>
+
+        <div class="logo-text">
+            <h2>CAR RENTAL</h2>
+            <small>MANAGEMENT SYSTEM</small>
+        </div>
+
+        <button class="sidebar-toggle" id="sidebarToggle" aria-label="Collapse sidebar">
+            «
+        </button>
+    </div>
+
+    <nav>
+        <p class="nav-label">MAIN MENU</p>
+
+        <a href="../index.html">Dashboard</a>
+        <a href="vehicles.html">Vehicles</a>
+        <a href="customers.html">Customers</a>
+        <a href="rentals.html" class="active">Rentals</a>
+        <a href="payments.html">Payments</a>
+    </nav>
+
+    <div class="sidebar-footer">
+        <span class="status-dot"></span>
+        SYSTEM OPERATIONAL
+    </div>
+
+</aside>
+
+<main class="main-content">
+
+    <header class="topbar">
+        <div>
+            <p class="topbar-label">RESERVATION MANAGEMENT</p>
+            <h1>Rentals</h1>
+        </div>
+
+
+        <div class="topbar-right">
+            <span>ADMINISTRATOR</span>
+            <div class="admin-avatar">A</div>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div>
+            <h2>Rental Management</h2>
+            <p>Manage reservations and vehicle returns.</p>
+        </div>
+    </section>
+
+    <section class="rental-form-container">
+
+        <h2>Create New Rental</h2>
+
+        <form id="rentalForm">
+
+            <div>
+                <label for="customerId">Select Customer</label>
+                <select id="customerId" required>
+                    <option value="">Loading customers...</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="vehicleId">Select Vehicle</label>
+                <select id="vehicleId" required>
+                    <option value="">Loading vehicles...</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="rentalDays">Rental Days</label>
+                <input type="number" id="rentalDays" required min="1">
+            </div>
+
+            <div class="rental-total-preview">
+                <span>ESTIMATED TOTAL</span>
+                <strong id="rentalTotal">—</strong>
+            </div>
+
+            <button type="submit">CREATE RENTAL</button>
+
+        </form>
+
+    </section>
+
+    <div class="rental-summary">
+        TOTAL RENTALS: <strong id="rental-count">0</strong>
+    </div>
+
+    <section class="rental-table-container">
+
+        <h2 class="rental-history-title">
+            <button class="print-icon-btn" onclick="window.print()" title="Print records">
+                <span class="material-symbols-outlined">print</span>
+            </button>
+            Rental Records
+        </h2>
+
+        <table>
+            <thead>
+            <tr>
+                <th>Rental ID</th>
+                <th>Customer</th>
+                <th>Vehicle</th>
+                <th>Days</th>
+                <th>Total Price</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+
+            <tbody id="rentals"></tbody>
+        </table>
+
+    </section>
+
+</main>
+<script src="../js/sidebar.js"></script>
+<script type="module">
+    import { initializeRentalForm } from "../js/rentals/rentalForm.js";
+    import { initializeReturns } from "../js/rentals/returns.js";
+    import "../js/rentals/rentals.js";
+
+    initializeRentalForm();
+    initializeReturns();
+</script>
+
+</body>
+</html>

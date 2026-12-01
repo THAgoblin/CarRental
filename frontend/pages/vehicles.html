@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicles | CarRental</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/vehicles.css">
+
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="logo">
+        <span>CR</span>
+
+        <div class="logo-text">
+            <h2>CAR RENTAL</h2>
+            <small>MANAGEMENT SYSTEM</small>
+        </div>
+
+        <button class="sidebar-toggle" id="sidebarToggle" aria-label="Collapse sidebar">
+            «
+        </button>
+    </div>
+
+    <nav>
+        <p class="nav-label">MAIN MENU</p>
+
+        <a href="../index.html">Dashboard</a>
+        <a href="vehicles.html" class="active">Vehicles</a>
+        <a href="customers.html">Customers</a>
+        <a href="rentals.html">Rentals</a>
+        <a href="payments.html">Payments</a>
+    </nav>
+
+    <div class="sidebar-footer">
+        <span class="status-dot"></span>
+        SYSTEM OPERATIONAL
+    </div>
+
+</aside>
+
+
+<main class="main-content">
+
+    <header class="topbar">
+        <div>
+            <p class="topbar-label">FLEET MANAGEMENT</p>
+            <h1>Vehicles</h1>
+        </div>
+
+        <div class="topbar-right">
+            <span>ADMINISTRATOR</span>
+            <div class="admin-avatar">A</div>
+        </div>
+    </header>
+
+
+    <section class="page-header">
+        <div>
+            <h2>Vehicle Management</h2>
+            <p>Manage your cars and motorcycles</p>
+        </div>
+
+        <button id="openVehicleForm">+ Add Vehicle</button>
+    </section>
+
+    <section id="vehicleFormContainer" hidden>
+
+        <h2>Add New Vehicle</h2>
+
+
+        <form id="vehicleForm">
+
+            <div class="form-group">
+                <label for="vehicleType">Vehicle Type</label>
+                <select id="vehicleType" required>
+                    <option value="car">Car</option>
+                    <option value="motorcycle">Motorcycle</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="vehicleBrand">Brand</label>
+                <input id="vehicleBrand" type="text"
+                       placeholder="e.g. Mercedes" required>
+            </div>
+
+            <div class="form-group">
+                <label for="vehicleModel">Model</label>
+                <input id="vehicleModel" type="text"
+                       placeholder="e.g. C-Class" required>
+            </div>
+
+            <div class="form-group">
+                <label for="vehiclePrice">Daily Price</label>
+                <input id="vehiclePrice" type="number"
+                       min="0.01" step="0.01"
+                       placeholder="Daily rental price" required>
+            </div>
+
+            <div class="form-group">
+                <label for="vehicleImage">Vehicle Image</label>
+                <input id="vehicleImage" type="file"
+                       accept="image/*" required>
+            </div>
+
+            <div id="imagePreviewContainer" hidden>
+                <img id="imagePreview" alt="Vehicle preview"
+                     style="width: 200px; margin-top: 10px; border-radius: 8px;">
+            </div>
+
+            <div id="carFields" class="form-group">
+                <label for="numberOfDoors">Number of Doors</label>
+                <input id="numberOfDoors" type="number"
+                       min="1" placeholder="e.g. 4" required>
+            </div>
+
+            <div id="motorcycleFields" class="form-group" hidden>
+                <label for="engineCapacity">Engine Capacity (cc)</label>
+                <input id="engineCapacity" type="number"
+                       min="1" placeholder="e.g. 600">
+            </div>
+
+            <button type="submit">Save Vehicle</button>
+            <button type="button" id="closeVehicleForm">Cancel</button>
+
+        </form>
+
+    </section>
+
+
+    <section class="vehicle-toolbar">
+
+        <input
+                type="search"
+                id="searchInput"
+                placeholder="Search brand or model..."
+        >
+
+        <select id="typeFilter">
+            <option value="all">All Types</option>
+            <option value="car">Cars</option>
+            <option value="motorcycle">Motorcycles</option>
+        </select>
+
+        <select id="availabilityFilter">
+            <option value="all">All Status</option>
+            <option value="available">Available</option>
+            <option value="rented">Rented</option>
+        </select>
+
+    </section>
+
+
+    <div class="vehicle-summary">
+        <span>VEHICLES FOUND :
+        <strong id="vehicle-count">0</strong>
+            </span>
+    </div>
+
+
+    <section id="vehicles" class="vehicles-grid">
+        <p>Loading vehicles...</p>
+    </section>
+
+
+
+</main>
+
+<script src="../js/sidebar.js"></script>
+<script type="module" src="../js/vehicles/vehicles.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/color-thief/2.3.2/color-thief.umd.js"></script>
+
+</body>
+</html>

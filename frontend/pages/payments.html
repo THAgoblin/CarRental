@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payments | CarRental</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/payments.css">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="logo">
+        <span>CR</span>
+
+        <div class="logo-text">
+            <h2>CAR RENTAL</h2>
+            <small>MANAGEMENT SYSTEM</small>
+        </div>
+
+        <button class="sidebar-toggle" id="sidebarToggle" aria-label="Collapse sidebar">
+            «
+        </button>
+    </div>
+
+    <nav>
+        <p class="nav-label">MAIN MENU</p>
+
+        <a href="../index.html">Dashboard</a>
+        <a href="vehicles.html">Vehicles</a>
+        <a href="customers.html">Customers</a>
+        <a href="rentals.html">Rentals</a>
+        <a href="payments.html" class="active">Payments</a>
+    </nav>
+
+    <div class="sidebar-footer">
+        <span class="status-dot"></span>
+        SYSTEM OPERATIONAL
+    </div>
+
+</aside>
+
+<main class="main-content">
+
+    <header class="topbar">
+        <div>
+            <p class="topbar-label">FINANCIAL MANAGEMENT</p>
+            <h2  >
+                Payments
+            </h2>
+        </div>
+
+        <div class="topbar-right">
+            <span>ADMINISTRATOR</span>
+            <div class="admin-avatar">A</div>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div>
+            <h2>Payment History</h2>
+            <p>Monitor and review all rental transactions.</p>
+        </div>
+    </section>
+
+    <section class="payment-container">
+
+        <div class="payment-summary">
+            <div>
+                <small>TOTAL PAYMENTS</small>
+                <h2 id="payment-count">0</h2>
+            </div>
+
+            <div>
+                <small>TOTAL REVENUE</small>
+                <h2 id="total-revenue">0</h2>
+            </div>
+        </div>
+
+        <div class="payment-table-container">
+            <h2 class="payment-history-title">
+                <button class="print-icon-btn" onclick="window.print()" title="Print records">
+                    <span class="material-symbols-outlined">print</span>
+                </button>
+                Payment Records
+            </h2>
+            <table>
+                <thead>
+                <tr>
+                    <th>Payment ID</th>
+                    <th>Rental ID</th>
+                    <th>Customer</th>
+                    <th>Amount</th>
+                    <th>Method</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                </tr>
+                </thead>
+
+                <tbody id="payments">
+                <tr>
+                    <td colspan="7">Loading payments...</td>
+                </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+<script src="../js/sidebar.js"></script>
+<script type="module">
+    import { initializePayments } from "../js/payments/payments.js";
+
+    initializePayments();
+</script>
+
+</body>
+</html>

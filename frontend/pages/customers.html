@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customers | CarRental</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/customers.css">
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="logo">
+        <span>CR</span>
+
+        <div class="logo-text">
+            <h2>CAR RENTAL</h2>
+            <small>MANAGEMENT SYSTEM</small>
+        </div>
+
+        <button class="sidebar-toggle" id="sidebarToggle" aria-label="Collapse sidebar">
+            «
+        </button>
+    </div>
+
+    <nav>
+        <p class="nav-label">MAIN MENU</p>
+
+        <a href="../index.html">Dashboard</a>
+        <a href="vehicles.html">Vehicles</a>
+        <a href="customers.html" class="active">Customers</a>
+        <a href="rentals.html">Rentals</a>
+        <a href="payments.html">Payments</a>
+    </nav>
+
+    <div class="sidebar-footer">
+        <span class="status-dot"></span>
+        SYSTEM OPERATIONAL
+    </div>
+
+</aside>
+
+
+<main class="main-content">
+
+    <header class="topbar">
+        <div>
+            <p class="topbar-label">CLIENT MANAGEMENT</p>
+            <h1>Customers</h1>
+        </div>
+
+        <div class="topbar-right">
+            <span>ADMINISTRATOR</span>
+            <div class="admin-avatar">A</div>
+        </div>
+    </header>
+
+
+    <section class="page-header">
+        <div>
+            <h2>Customer Management</h2>
+            <p>Manage your registered customers</p>
+        </div>
+    </section>
+
+
+    <section class="customer-form-container">
+
+        <h2>Add Customer</h2>
+
+        <form id="customerForm">
+
+            <label for="customerName">Full Name</label>
+            <input id="customerName" type="text" required>
+
+            <label for="customerEmail">Email</label>
+            <input id="customerEmail" type="email" required>
+
+            <label for="customerPhone">Phone Number</label>
+            <input id="customerPhone" type="text" required>
+
+            <button type="submit">ADD CUSTOMER</button>
+
+        </form>
+
+    </section>
+
+
+    <section class="customer-table-container">
+
+        <h2>Registered Customers</h2>
+
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+
+            <tbody id="customers">
+            <tr>
+                <td colspan="5">Loading customers...</td>
+            </tr>
+            </tbody>
+        </table>
+
+    </section>
+
+</main>
+
+<script src="../js/sidebar.js"></script>
+<script type="module" src="../js/customers/customers.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,189 @@
+
+/* =================================
+   PAYMENT PAGE — RACING RED
+================================= */
+
+.page-header {
+    margin-bottom: 22px;
+}
+
+.page-header h2 {
+    font-size: 22px;
+    font-weight: 750;
+    color: #8B0000;
+}
+
+.page-header p {
+    color: #817575;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+/* MAIN CONTAINER */
+
+.payment-container {
+    width: 100%;
+    padding: 20px;
+    background: linear-gradient(145deg, #FFFFFF, #FFF9F9);
+    border: 1px solid #E8CECE;
+    border-top: 3px solid #E10600;
+    border-radius: 8px;
+    box-shadow: 0 4px 14px rgba(120, 0, 0, 0.045);
+}
+
+/* SUMMARY */
+
+.payment-summary {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.payment-summary > div {
+    padding: 16px;
+    background: linear-gradient(135deg, #FCE9E8, #FFF5F4);
+    border: 1px solid #E8C5C3;
+    border-left: 3px solid #E10600;
+    border-radius: 6px;
+}
+
+.payment-summary small {
+    font-size: 9px;
+    font-weight: 800;
+    color: #806666;
+    letter-spacing: 0.8px;
+}
+
+.payment-summary h2 {
+    margin-top: 8px;
+    font-size: 24px;
+    font-weight: 800;
+    color: #B00000;
+}
+
+/* PAYMENT TABLE */
+
+.payment-table-container {
+    width: 100%;
+    overflow-x: auto;
+    padding: 18px;
+    background: #FFFFFF;
+    border: 1px solid #E8CECE;
+    border-radius: 7px;
+}
+
+.payment-history-title {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    margin-bottom: 18px;
+    color: #8B0000;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* PRINT BUTTON */
+
+.print-icon-btn {
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #FFFFFF;
+    color: #B00000;
+    border: 1px solid #E8CECE;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all .25s ease;
+}
+
+.print-icon-btn:hover {
+    background: #B00000;
+    color: #FFFFFF;
+    border-color: #B00000;
+    transform: translateY(-2px);
+}
+
+/* TABLE */
+
+.payment-table-container table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.payment-table-container th {
+    padding: 13px 12px;
+    background: #FCE9E8;
+    color: #8B0000;
+    font-size: 9px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+}
+
+.payment-table-container td {
+    padding: 13px 12px;
+    border-bottom: 1px solid #F0DEDE;
+    color: #393030;
+    font-size: 11px;
+}
+
+.payment-table-container tbody tr {
+    transition: background .2s ease;
+}
+
+.payment-table-container tbody tr:hover {
+    background: #FFF1F0;
+}
+
+.payment-table-container tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    .payment-container {
+        padding: 12px;
+    }
+
+    .payment-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .payment-table-container {
+        padding: 12px;
+    }
+}
+
+/* PRINT */
+
+@media print {
+    .sidebar,
+    .topbar,
+    .print-icon-btn {
+        display: none !important;
+    }
+
+    .main-content {
+        margin: 0 !important;
+        width: 100% !important;
+        padding: 0 !important;
+    }
+
+    body {
+        background: white !important;
+    }
+
+    .payment-container,
+    .payment-table-container {
+        box-shadow: none !important;
+        border: 1px solid #DDD !important;
+    }
+}

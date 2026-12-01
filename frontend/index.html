@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarRental | Management System</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+<aside class="sidebar">
+    <div class="logo">
+        <span>CR</span>
+
+        <div class="logo-text">
+            <h2>CAR RENTAL</h2>
+            <small>MANAGEMENT SYSTEM</small>
+        </div>
+
+        <button class="sidebar-toggle" id="sidebarToggle" aria-label="Collapse sidebar">
+            «
+        </button>
+    </div>
+
+    <nav>
+        <p class="nav-label">MAIN MENU</p>
+
+        <a href="index.html" class="active">Dashboard</a>
+        <a href="pages/vehicles.html">Vehicles</a>
+        <a href="pages/customers.html">Customers</a>
+        <a href="pages/rentals.html">Rentals</a>
+        <a href="pages/payments.html">Payments</a>
+    </nav>
+
+    <div class="sidebar-footer">
+        <span class="status-dot"></span>
+        <span class="footer-text">SYSTEM OPERATIONAL</span>
+    </div>
+</aside>
+
+<main class="main-content">
+
+    <header class="topbar">
+        <div>
+            <p class="topbar-label">OVERVIEW</p>
+            <h1>Dashboard</h1>
+        </div>
+
+        <div class="topbar-right">
+            <span>ADMINISTRATOR</span>
+            <div class="admin-avatar">A</div>
+        </div>
+    </header>
+
+    <section class="welcome-section">
+        <div>
+            <p class="welcome-label">MANAGEMENT CONSOLE</p>
+            <h2>Welcome back.</h2>
+            <p>Here's what's happening with your rental business.</p>
+        </div>
+    </section>
+
+    <section class="dashboard-stats">
+
+        <div class="stat-card">
+            <span>TOTAL VEHICLES</span>
+            <h2 id="totalVehicles">--</h2>
+            <small>Registered fleet</small>
+        </div>
+
+        <div class="stat-card">
+            <span>TOTAL CUSTOMERS</span>
+            <h2 id="totalCustomers">--</h2>
+            <small>Registered customers</small>
+        </div>
+
+        <div class="stat-card">
+            <span>TOTAL RENTALS</span>
+            <h2 id="activeRentals">--</h2>
+            <small>Recorded rentals</small>
+        </div>
+
+        <div class="stat-card">
+            <span>AVAILABLE VEHICLES</span>
+            <h2 id="availableVehicles">--</h2>
+            <small>Ready for rental</small>
+        </div>
+
+    </section>
+
+    <section class="dashboard-bottom">
+        <div class="dashboard-panel">
+            <div>
+                <p class="panel-label">FLEET MANAGEMENT</p>
+                <h3>Manage your vehicles</h3>
+                <p>View your fleet, add vehicles and check availability.</p>
+            </div>
+            <a href="pages/vehicles.html">OPEN VEHICLES →</a>
+        </div>
+
+        <div class="dashboard-panel">
+            <div>
+                <p class="panel-label">RENTAL OPERATIONS</p>
+                <h3>Manage rentals</h3>
+                <p>Create rentals and process vehicle returns.</p>
+            </div>
+            <a href="pages/rentals.html">OPEN RENTALS →</a>
+        </div>
+    </section>
+
+    <footer class="dashboard-footer">
+        CARRENTAL MANAGEMENT SYSTEM <span>•</span> CONTROL CENTER
+    </footer>
+
+</main>
+
+<script src="js/sidebar.js"></script>
+<script type="module" src="js/main.js"></script>
+
+</body>
+</html>
